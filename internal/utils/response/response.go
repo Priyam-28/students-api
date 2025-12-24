@@ -49,3 +49,10 @@ func ValidationError(errs validator.ValidationErrors) Response {
 	}
 
 }
+
+func GeneralError(err error) Response {
+	return Response{
+		Status: StatusError,
+		Error:  err.Error(),
+	}
+}

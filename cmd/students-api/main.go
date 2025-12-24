@@ -34,6 +34,8 @@ func main() {
 
 	router.HandleFunc("POST /api/students", student.New(storage))
 
+	router.HandleFunc("GET /api/students/{id}", student.GetById(storage))
+
 	// server configuration
 	server := http.Server{
 		Addr:    cfg.Addr,
