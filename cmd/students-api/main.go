@@ -12,22 +12,29 @@ import (
 	"time"
 
 	"github.com/Priyam-28/students-api/internal/config"
+	"github.com/Priyam-28/students-api/internal/http/handlers/student"
+	"github.com/Priyam-28/students-api/internal/storage/sqlite"
 )
 
 func main() {
 	// load config
 
 	cfg := config.MustLoad()
+
 	// database setup
+	storage, err := sqlite.New(cfg)
+	if err != nil {
+		log.Fatal(err)
+
+	}
+	slog.Info("storage initialised", slog.String("env", cfg.Env))
 
 	// setup router
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Hello welcome to students api"))
-	})
+	router.HandleFunc("POST /api/students", student.New(storage))
 
-	// setup server
+	// server configuration
 	server := http.Server{
 		Addr:    cfg.Addr,
 		Handler: router,
